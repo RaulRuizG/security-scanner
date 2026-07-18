@@ -54,15 +54,30 @@ public class DetectorSecretos {
                 Matcher matcher = patron.getPatron().matcher(linea);
                 if (matcher.find()) {
                     hallazgosDelArchivo.add(new Hallazgo(
-                            archivo.toString(),
-                            numeroLinea,
+                            "Detector de secretos",
+                            archivo.toString() + ":" + numeroLinea,
                             patron.getNombre(),
-                            matcher.group()
+                            Severidad.ALTA,
+                            ocultarParcialmente(matcher.group())
                     ));
                 }
             }
         }
 
         return hallazgosDelArchivo;
+    }
+
+    private String ocultarParcialmente(String texto) {
+        int longitud = texto.length();
+
+        if (longitud <= 8) {
+            return "*".repeat(longitud);
+        }
+
+        String inicio = texto.substring(0, 4);
+        String fin = texto.substring(longitud - 4);
+        String relleno = "*".repeat(longitud - 8);
+
+        return inicio + relleno + fin;
     }
 }
