@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EscaneoRepositorioSQLite implements RepositorioEscaneos {
+public final class EscaneoRepositorioSQLite implements RepositorioEscaneos {
     private final String urlConexion;
 
     public EscaneoRepositorioSQLite(String rutaBaseDatos) {

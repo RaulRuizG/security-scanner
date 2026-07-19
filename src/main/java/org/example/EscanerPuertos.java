@@ -1,5 +1,7 @@
 package org.example;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
+
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
@@ -22,6 +24,10 @@ public class EscanerPuertos {
         return hallazgos;
     }
 
+    @SuppressFBWarnings(
+            value = "UNENCRYPTED_SOCKET",
+            justification = "Este socket solo comprueba si un puerto responde, no transmite datos sensibles"
+    )
     private boolean estaAbierto(String host, int puerto) {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(host, puerto), TIMEOUT_MS);
