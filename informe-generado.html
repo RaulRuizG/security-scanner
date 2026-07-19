@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Informe de Seguridad</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        h1 { color: #1a3a5c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #1a3a5c; color: white; }
+        .ALTA { background-color: #f8d7da; }
+        .MEDIA { background-color: #fff3cd; }
+        .BAJA { background-color: #d1ecf1; }
+        .resumen { margin-top: 20px; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+<h1>Informe de Seguridad</h1>
+<p>Objetivo del escaneo: <span>mi-proyecto-de-prueba</span></p>
+<p>Fecha: <span>2026-07-19T12:44:24.167511</span></p>
+
+<div class="resumen">
+    <p>Total de hallazgos: <span>3</span></p>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Severidad</th>
+        <th>Origen</th>
+        <th>Problema</th>
+        <th>Ubicación</th>
+        <th>Detalle</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="ALTA">
+        <td>ALTA</td>
+        <td>Detector de secretos</td>
+        <td>Contraseña hardcodeada</td>
+        <td>Main.java:10</td>
+        <td>Supe****a123</td>
+    </tr>
+    <tr class="MEDIA">
+        <td>MEDIA</td>
+        <td>Escáner de puertos</td>
+        <td>Puerto abierto: SSH</td>
+        <td>localhost:22</td>
+        <td>Acceso remoto expuesto</td>
+    </tr>
+    <tr class="BAJA">
+        <td>BAJA</td>
+        <td>Escáner de cabeceras HTTP</td>
+        <td>Cabecera ausente: Referrer-Policy</td>
+        <td>https://ejemplo.com</td>
+        <td>Controla la información de origen enviada</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

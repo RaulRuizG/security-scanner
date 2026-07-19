@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Informe de Seguridad</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        h1 { color: #1a3a5c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #1a3a5c; color: white; }
+        .ALTA { background-color: #f8d7da; }
+        .MEDIA { background-color: #fff3cd; }
+        .BAJA { background-color: #d1ecf1; }
+        .resumen { margin-top: 20px; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+<h1>Informe de Seguridad</h1>
+<p>Objetivo del escaneo: <span th:text="${objetivo}">objetivo</span></p>
+<p>Fecha: <span th:text="${fecha}">fecha</span></p>
+
+<div class="resumen">
+    <p>Total de hallazgos: <span th:text="${hallazgos.size()}">0</span></p>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Severidad</th>
+        <th>Origen</th>
+        <th>Problema</th>
+        <th>Ubicación</th>
+        <th>Detalle</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="hallazgo : ${hallazgos}" th:class="${hallazgo.severidad}">
+        <td th:text="${hallazgo.severidad}">SEVERIDAD</td>
+        <td th:text="${hallazgo.origen}">ORIGEN</td>
+        <td th:text="${hallazgo.tipoProblema}">PROBLEMA</td>
+        <td th:text="${hallazgo.ubicacion}">UBICACION</td>
+        <td th:text="${hallazgo.detalle}">DETALLE</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
