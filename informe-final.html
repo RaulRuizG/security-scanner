@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Informe de Seguridad</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        h1 { color: #1a3a5c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #1a3a5c; color: white; }
+        .ALTA { background-color: #f8d7da; }
+        .MEDIA { background-color: #fff3cd; }
+        .BAJA { background-color: #d1ecf1; }
+        .resumen { margin-top: 20px; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+<h1>Informe de Seguridad</h1>
+<p>Objetivo del escaneo: <span>src</span></p>
+<p>Fecha: <span>2026-07-19T13:12:58.885898800</span></p>
+
+<div class="resumen">
+    <p>Total de hallazgos: <span>6</span></p>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Severidad</th>
+        <th>Origen</th>
+        <th>Problema</th>
+        <th>Ubicación</th>
+        <th>Detalle</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="ALTA">
+        <td>ALTA</td>
+        <td>Escáner de cabeceras HTTP</td>
+        <td>Cabecera ausente: Strict-Transport-Security</td>
+        <td>http://localhost:8080</td>
+        <td>Obliga al navegador a usar siempre HTTPS con este sitio</td>
+    </tr>
+    <tr class="ALTA">
+        <td>ALTA</td>
+        <td>Escáner de cabeceras HTTP</td>
+        <td>Cabecera ausente: Content-Security-Policy</td>
+        <td>http://localhost:8080</td>
+        <td>Restringe desde dónde se puede cargar contenido, mitigando ataques XSS</td>
+    </tr>
+    <tr class="MEDIA">
+        <td>MEDIA</td>
+        <td>Escáner de cabeceras HTTP</td>
+        <td>Cabecera ausente: X-Frame-Options</td>
+        <td>http://localhost:8080</td>
+        <td>Evita que el sitio se cargue dentro de un iframe ajeno (clickjacking)</td>
+    </tr>
+    <tr class="MEDIA">
+        <td>MEDIA</td>
+        <td>Escáner de cabeceras HTTP</td>
+        <td>Cabecera ausente: X-Content-Type-Options</td>
+        <td>http://localhost:8080</td>
+        <td>Evita que el navegador adivine el tipo de contenido de un archivo</td>
+    </tr>
+    <tr class="BAJA">
+        <td>BAJA</td>
+        <td>Escáner de cabeceras HTTP</td>
+        <td>Cabecera ausente: Referrer-Policy</td>
+        <td>http://localhost:8080</td>
+        <td>Controla qué información de origen se envía al navegar a otro sitio</td>
+    </tr>
+    <tr class="BAJA">
+        <td>BAJA</td>
+        <td>Escáner de cabeceras HTTP</td>
+        <td>Cabecera ausente: Permissions-Policy</td>
+        <td>http://localhost:8080</td>
+        <td>Restringe el acceso a funciones del navegador (cámara, micrófono, ubicación...)</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
